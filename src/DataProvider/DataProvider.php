@@ -87,9 +87,7 @@ class DataProvider implements DataProviderInterface
     private function getBatcher(ChannelInterface $channel, LocaleInterface $locale): CollectionBatcherInterface
     {
         $key = $channel->getCode() . $locale->getCode();
-        if (!isset($this->batchers[$key])) {
-            $this->batchers[$key] = $this->batcherFactory->createIdCollectionBatcher($this->getQueryBuilder($channel, $locale));
-        }
+        $this->batchers[$key] ??= $this->batcherFactory->createIdCollectionBatcher($this->getQueryBuilder($channel, $locale));
 
         return $this->batchers[$key];
     }
